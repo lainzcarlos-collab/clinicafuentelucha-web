@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="800" viewBox="0 0 640 800" role="img" aria-labelledby="title">
+  <title id="title">Silueta de profesional</title>
+  <rect width="640" height="800" rx="28" fill="#e8f0f4"/>
+  <g fill="#8aa4b2">
+    <circle cx="320" cy="330" r="100"/>
+    <path d="M160 640c0-96 70-166 160-166s160 70 160 166v34H160z"/>
+  </g>
+</svg>

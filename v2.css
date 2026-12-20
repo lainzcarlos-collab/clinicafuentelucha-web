@@ -1,0 +1,473 @@
+/* v2 preview */
+:root{--muted:#46606f}
+.hero-photo{background-color:#163d51;background-image:linear-gradient(90deg,rgba(9,32,48,.78) 0%,rgba(9,32,48,.56) 36%,rgba(9,32,48,.22) 64%,rgba(9,32,48,.10) 100%),url('fachada.webp')!important;background-size:100% 100%,cover!important;background-position:center,center top!important;background-repeat:no-repeat!important;background-attachment:scroll,scroll!important}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero-actions .bk{display:inline-flex;flex-direction:column;padding:12px 18px;border-radius:6px;background:#fff;color:#12354b;font-weight:700;line-height:1.25;min-width:150px}
+.hero-actions .bk small{font-weight:400;font-size:.78rem;color:#46606f}
+.hero-actions .bk:hover{background:#dcecf3;text-decoration:none}
+.hero-more{display:inline-block;margin-top:14px;color:#cceaf8;text-decoration:underline;font-size:.9rem}
+.cn-h{font-size:1.4rem;letter-spacing:-.02em;font-weight:700;line-height:1.2;margin:0 0 8px}
+.upcoming-line{margin-top:24px;padding:16px 20px;border:1px dashed var(--line);border-radius:5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.upcoming-line .badge{margin:0}
+.mbar{display:none}
+@media(max-width:680px){
+ .whatsapp-float{display:none!important}
+ .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:1200;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px #0000001a;padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px}
+ .mbar a{flex:1;text-align:center;padding:12px 6px;border-radius:6px;font-weight:700;font-size:1rem}
+ .mbar .call{background:#12354b;color:#fff}.mbar .wa{background:#1f8f4e;color:#fff}
+ body{padding-bottom:76px}
+ .hero-photo{background-color:#163d51;background-image:linear-gradient(180deg,rgba(9,32,48,.40) 0,rgba(9,32,48,.48) 112px,rgba(9,32,48,.58) calc(112px + 40vw),rgba(9,32,48,.86) calc(112px + 61.7vw),#163d51 calc(112px + 70vw),#163d51 100%),url('fachada.webp')!important;background-size:100% 100%,100% auto!important;background-position:center,center 112px!important;background-repeat:no-repeat!important}
+ .hero-photo .hero>div>h1,.hero-photo .hero>div>p{text-shadow:0 1px 14px rgba(9,32,48,.65)}
+ .hero-actions .bk{flex:1 1 100%}
+}
+details.acc{border:1px solid var(--line);border-radius:5px;margin:10px 0;background:#fff}
+details.acc summary{cursor:pointer;padding:14px 18px;font-weight:700;color:var(--navy);list-style:none;display:flex;justify-content:space-between;gap:10px}
+details.acc summary::after{content:"+";font-size:1.2rem;color:var(--blue)}details.acc[open] summary::after{content:"−"}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc>*:not(summary){margin:0 18px 16px}
+.legal h2.sec{font-size:1.4rem;margin-top:34px}
+
+/* Desktop only: facade lives on .hero-stack (hero + specialties). Hero shrinks to
+   its content so "Áreas de atención" sits just below the hero actions. Progressive
+   veil from the top of the photo down to the specialties section keeps text readable. */
+@media(min-width:681px){
+  .hero-stack{position:relative;background-color:#f1f6f9}
+  .hero-stack::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(100vw * 1234 / 2000);pointer-events:none;z-index:0;background-image:linear-gradient(180deg,rgba(241,246,249,.18) 0%,rgba(241,246,249,.28) 22%,rgba(241,246,249,.48) 48%,rgba(241,246,249,.72) 64%,rgba(241,246,249,.88) 78%,rgba(241,246,249,.96) 90%,#f1f6f9 100%),linear-gradient(90deg,rgba(9,32,48,.42) 0%,rgba(9,32,48,.18) 28%,rgba(9,32,48,.05) 48%,rgba(9,32,48,0) 64%),linear-gradient(180deg,rgba(9,32,48,.18) 0%,rgba(9,32,48,.10) 28%,rgba(9,32,48,.04) 48%,rgba(9,32,48,0) 62%),url('fachada.webp');background-size:100% 100%,100% 100%,100% 100%,100% auto;background-position:center,center,center,center top;background-repeat:no-repeat}
+  .hero-photo{position:relative;z-index:1;isolation:auto;min-height:0;background-image:none!important;background-color:transparent!important}
+  .hero-photo::before,.hero-photo::after{content:none;display:none}
+  .hero-photo .hero{position:relative;z-index:2;min-height:0;padding-top:22px;padding-bottom:8px;align-items:start}
+  .hero-photo .hero>div>h1,.hero-photo .hero>div>p,.hero-photo .hero>div>.eyebrow{text-shadow:0 1px 16px rgba(9,32,48,.5),0 2px 28px rgba(9,32,48,.32)}
+  .hero-photo .hero-more{color:#086a97;text-shadow:0 1px 8px rgba(241,246,249,.9)}
+  .hero-stack>.services{margin-top:0;padding-top:36px;padding-bottom:60px;position:relative;z-index:1;background:linear-gradient(180deg,rgba(241,246,249,.70) 0%,rgba(241,246,249,.88) 120px,rgba(241,246,249,.96) 260px,#f1f6f9 400px,#f1f6f9 100%)}
+  .hero-stack>.services .eyebrow,.hero-stack>.services h2,.hero-stack>.services .section-intro{text-shadow:0 1px 10px rgba(241,246,249,.85)}
+}
+
+/* Home specialty cards: link to the service page */
+.grid article a.service-page-link{margin-top:12px;padding-top:0;border-top:0;align-self:flex-start;font-weight:600;font-size:.875rem;color:var(--blue)}
+@media(min-width:681px){
+  .services .grid>article.service-soon{grid-row:3}
+  .services .grid>#pediatria{grid-column:1}
+  .services .grid>#enfermeria-estetica{grid-column:2}
+  .services .grid>#extraccion-sangre{grid-column:3}
+}
+.grid article .badge{align-self:flex-start}
+
+
+/* Service pages: team + treatments */
+.service-nav{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:16px;font-size:.9rem}
+.service-nav a,.service-nav>a:not(.button){display:inline-flex;align-items:center;color:var(--blue);font-weight:600}
+.service-nav a[aria-current="page"]{color:var(--navy);text-decoration:none;border-bottom:2px solid var(--blue);padding-bottom:2px}
+
+/* Specialty menu: white/neutral chips, horizontal scroll on small screens */
+.legal-head{padding-bottom:0}
+.legal-head-top{padding-block:18px 10px}
+.specialty-menu{background:#fff;border-top:1px solid var(--line)}
+.specialty-menu .wrap{padding:0}
+.specialty-menu-track{display:flex;flex-wrap:nowrap;gap:8px;align-items:center;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding:10px 0 14px;overscroll-behavior-x:contain}
+.specialty-menu a,.specialty-menu>a:not(.button){display:inline-flex;flex:0 0 auto;align-items:center;gap:6px;padding:8px 14px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--navy);font-weight:600;font-size:.875rem;line-height:1.2;text-decoration:none;white-space:nowrap}
+.specialty-menu a:hover{background:#f1f6f9;text-decoration:none}
+.specialty-menu a[aria-current="page"]{background:#f1f6f9;border-color:#12354b;color:var(--navy);box-shadow:inset 0 0 0 1px #12354b}
+.specialty-menu .soon-tag{display:inline-block;margin:0;padding:2px 6px;border-radius:3px;background:#dde8ee;color:#365263;font-size:.65rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.services .specialty-menu{background:transparent;border-top:0;margin:0 0 22px}
+.services .specialty-menu-track{padding-top:0;padding-bottom:4px}
+.cta-actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}
+.cta-actions .button,.cta-actions .cta-secondary{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border-radius:5px;font-weight:600;text-decoration:none}
+.cta-actions .cta-secondary{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.cta-actions .cta-secondary:hover{background:#f1f6f9;text-decoration:none}
+.soon-banner{display:inline-block;margin:0 0 16px;padding:5px 9px;border-radius:3px;background:#dde8ee;color:#365263;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.equipo{margin-top:42px}
+.equipo-card{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:start;padding:24px;background:var(--pale);border:1px solid var(--line);border-radius:8px}
+.equipo-foto{margin:0}
+.equipo-foto img{display:block;width:100%;height:auto;border-radius:8px;background:#e8f0f4}
+.equipo-foto-nota{margin:10px 0 0;font-size:.78rem;color:var(--muted);font-weight:700;letter-spacing:.02em}
+.equipo-rol{margin:0 0 12px;color:var(--navy);font-weight:700}
+.placeholder-note{display:inline-block;margin:0 0 12px;padding:5px 9px;border-radius:3px;background:#dde8ee;color:#365263;font-size:.75rem;font-weight:700;letter-spacing:.06em}
+.equipo-bio h3{margin-bottom:6px}
+@media(max-width:680px){
+  .equipo-card{grid-template-columns:1fr;gap:18px;padding:18px}
+  .equipo-foto{max-width:280px}
+  nav.service-nav{display:flex}
+  nav.service-nav>a,nav.service-nav>a:not(.button){display:inline-flex}
+  nav.specialty-menu{display:block}
+  nav.specialty-menu a,nav.specialty-menu>a:not(.button){display:inline-flex}
+}
+
+
+/* v24: round doctor photo centered on mobile; treatment accordion plus stays inside on narrow screens */
+@media(max-width:680px){
+  .equipo-card.equipo-foto-redonda .equipo-foto{margin-inline:auto}
+  .equipo-card.equipo-foto-redonda .equipo-bio h3,
+  .equipo-card.equipo-foto-redonda .equipo-rol{text-align:center}
+}
+/* Two columns only: label group | plus. A third column squeezed the name into the price on mobile. */
+details.acc summary{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  column-gap:12px;
+}
+details.acc summary .trat-main{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:2px 16px;
+  min-width:0;
+}
+details.acc summary .trat-nombre{min-width:0}
+details.acc summary .trat-precio{
+  margin-left:auto;
+  white-space:nowrap;
+  text-align:right;
+}
+details.acc summary::after{
+  content:"+";
+  justify-self:end;
+  align-self:center;
+  line-height:1;
+}
+@media(max-width:680px){
+  details.acc summary .trat-main{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:2px;
+  }
+  details.acc summary .trat-precio{
+    margin-left:0;
+    white-space:normal;
+    text-align:left;
+  }
+}
+
+/* v24: header dropdown and home specialties as small elegant chips */
+.cn-specialty-chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  padding:8px 16px 18px;
+}
+.cn-specialty-chips a{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:7px 13px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:#fff;
+  color:var(--navy);
+  font-weight:600;
+  font-size:.84rem;
+  letter-spacing:.01em;
+  line-height:1.2;
+  text-decoration:none;
+}
+.cn-specialty-chips a:hover{background:#f1f6f9;text-decoration:none}
+@media(max-width:680px){
+  .cn-specialty-chips a,
+  .cn-specialty-chips>a:not(.button){display:inline-flex}
+}
+.cn-specialty-chips .soon-tag{
+  display:inline-block;
+  margin:0;
+  padding:2px 6px;
+  border-radius:3px;
+  background:#dde8ee;
+  color:#365263;
+  font-size:.62rem;
+  font-weight:700;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.services .specialty-menu-track{
+  flex-wrap:wrap;
+  overflow-x:visible;
+}
+.services .specialty-menu a,
+.services .specialty-menu>a:not(.button){
+  border-radius:999px;
+  padding:7px 13px;
+  font-size:.84rem;
+  letter-spacing:.01em;
+}
+
+
+/* v25: specialty menus as an ordered rectangular grid; logo centered on every page */
+.cn-specialty-chips,
+.specialty-menu-track,
+.services .specialty-menu-track{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  overflow:visible;
+}
+.cn-specialty-chips{padding:6px 16px 16px}
+.specialty-menu-track{padding:12px 0 16px}
+.services .specialty-menu-track{padding-top:0;padding-bottom:4px}
+
+.cn-specialty-chips a,
+.cn-specialty-chips>a:not(.button),
+.specialty-menu a,
+.specialty-menu>a:not(.button),
+.services .specialty-menu a,
+.services .specialty-menu>a:not(.button){
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  width:100%;
+  min-height:58px;
+  padding:10px 12px;
+  border:1px solid #c9d8e1;
+  border-radius:7px;
+  background:#fff;
+  color:var(--navy);
+  font-weight:600;
+  font-size:.9rem;
+  letter-spacing:.01em;
+  line-height:1.25;
+  text-align:center;
+  text-decoration:none;
+  white-space:normal;
+}
+.cn-specialty-chips a:hover,
+.specialty-menu a:hover{background:#f4f8fa;text-decoration:none}
+.specialty-menu a[aria-current="page"]{
+  background:#f4f8fa;
+  border-color:#12354b;
+  box-shadow:inset 0 0 0 1px #12354b;
+}
+.cn-specialty-chips .soon-tag,
+.specialty-menu .soon-tag{
+  display:inline-block;
+  margin:0;
+  padding:1px 6px;
+  border-radius:3px;
+  background:#e7eef2;
+  color:#4a6270;
+  font-size:.58rem;
+  font-weight:700;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+@media(max-width:680px){
+  .cn-specialty-chips,
+  .specialty-menu-track,
+  .services .specialty-menu-track{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+  }
+  .cn-specialty-chips a,
+  .cn-specialty-chips>a:not(.button),
+  .specialty-menu a,
+  .specialty-menu>a:not(.button){
+    min-height:62px;
+    font-size:.86rem;
+    padding:8px 8px;
+  }
+}
+
+/* Center the clinic logo in inner-page headers */
+.legal-head .wrap,
+.legal-head-top{
+  display:flex;
+  justify-content:center;
+}
+.legal-head .wrap>a,
+.legal-head-top>a{
+  display:block;
+  width:220px;
+  max-width:70%;
+  margin-inline:auto;
+}
+.legal-head img{
+  display:block;
+  width:100%;
+  height:auto;
+  margin-inline:auto;
+}
+
+/* Sticky home bar on mobile: logo in the center, Pide cita stays on the right */
+@media(max-width:760px){
+  .top .wrap{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+    gap:8px;
+    align-items:center;
+  }
+  .top .top-brand{
+    grid-column:2;
+    grid-row:1;
+    justify-self:center;
+    width:160px;
+    max-width:100%;
+  }
+  .top .top-appointment{
+    grid-column:3;
+    grid-row:1;
+    justify-self:end;
+  }
+}
+
+/* v25: specialty menu parents were flex and shrank the grid to its content */
+nav.specialty-menu,
+.specialty-menu .wrap{
+  display:block;
+}
+.specialty-menu-track,
+.services .specialty-menu-track,
+.cn-specialty-chips{
+  width:100%;
+}
+
+
+/* v26: inner pages use the homepage header card; specialty buttons use a soft brand blue */
+.inner-site-header{
+  background:#12354b;
+  padding:0;
+  border-bottom:0;
+}
+.inner-site-header .clinic-header{
+  padding-block:22px;
+}
+@media(max-width:680px){
+  .inner-site-header .clinic-header{padding-block:15px;}
+}
+.inner-site-header .legal-head,
+.legal-head.inner-site-header{border-bottom:0}
+
+/* Soft brand-blue buttons, rectangular grid kept */
+.cn-specialty-chips a,
+.cn-specialty-chips>a:not(.button),
+.specialty-menu a,
+.specialty-menu>a:not(.button),
+.services .specialty-menu a,
+.services .specialty-menu>a:not(.button){
+  background:#e6f0f5;
+  border-color:#c5d7e2;
+  color:#12354b;
+}
+.cn-specialty-chips a:hover,
+.specialty-menu a:hover{
+  background:#d7e7f0;
+}
+.specialty-menu a[aria-current="page"]{
+  background:#163d51;
+  border-color:#163d51;
+  color:#fff;
+  box-shadow:none;
+}
+.specialty-menu{
+  background:#eef5f8;
+  border-top:0;
+}
+.services .specialty-menu{background:transparent}
+.cn-specialty-chips .soon-tag,
+.specialty-menu .soon-tag{
+  background:#d5e4ec;
+  color:#365263;
+}
+.specialty-menu a[aria-current="page"] .soon-tag{
+  background:rgba(255,255,255,.16);
+  color:#fff;
+}
+
+
+/* v26: match homepage header card width and centered logo on inner pages */
+.inner-site-header header.clinic-header{
+  display:block;
+}
+.inner-site-header .cn{
+  width:100%;
+}
+.cn-top{
+  display:grid;
+  grid-template-columns:1fr minmax(0,360px) 1fr;
+  align-items:center;
+}
+.cn-top .cn-toggle{justify-self:start}
+.cn-top .logo{
+  grid-column:2;
+  order:0;
+  width:100%;
+  max-width:360px;
+  justify-self:center;
+}
+.cn-top::after{
+  content:"";
+  grid-column:3;
+}
+@media(max-width:680px){
+  .cn-top{
+    grid-template-columns:44px minmax(0,250px) 44px;
+    gap:8px;
+  }
+  .cn-top .logo{
+    order:0;
+    grid-column:2;
+    max-width:250px;
+  }
+  .cn-top .cn-toggle{
+    grid-column:1;
+    grid-row:1;
+  }
+  .cn-top::after{grid-column:3}
+}
+
+@media(max-width:680px){
+  .inner-site-header .cn-top{min-height:88px}
+}
+
+
+/* v27: current specialty highlighted inside the header dropdown */
+.cn-specialty-chips a[aria-current="page"]{
+  background:#163d51;
+  border-color:#163d51;
+  color:#fff;
+}
+.cn-specialty-chips a[aria-current="page"] .soon-tag{
+  background:rgba(255,255,255,.16);
+  color:#fff;
+}
+
+
+/* v28: WhatsApp booking button on enfermería estética and extracción de sangre */
+.cta-actions a.cta-whatsapp{
+  background:#1fa855;
+  border-color:#1fa855;
+  color:#fff;
+}
+.cta-actions a.cta-whatsapp:hover{
+  background:#188a46;
+  border-color:#188a46;
+  color:#fff;
+  text-decoration:none;
+}
+
+/* v28: two physiotherapists side by side, stacked on mobile */
+.equipo-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+  align-items:stretch;
+}
+.equipo-grid .equipo-card{
+  grid-template-columns:1fr;
+  gap:16px;
+}
+.equipo-grid .equipo-foto{max-width:220px}
+@media(max-width:680px){
+  .equipo-grid{grid-template-columns:1fr}
+}
+
+.cta-online{margin:14px 0 0}
+.cta-online a{
+  display:inline-block;
+  font-size:.9rem;
+  font-weight:600;
+  color:var(--navy);
+  text-decoration:underline;
+  text-underline-offset:3px;
+}

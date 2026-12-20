@@ -1,0 +1,2 @@
+.top .wrap{justify-content:flex-end}
+@media(max-width:680px){.top .wrap{grid-template-columns:minmax(0,1fr) auto;gap:3px 12px}.top a[href^="tel:"]{grid-column:1;grid-row:1}.top a[href^="mailto:"]{grid-column:1;grid-row:2}.top .top-appointment{grid-column:2;grid-row:1 / 3}}

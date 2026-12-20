@@ -1,0 +1,3 @@
+.cn-top .logo{background:transparent!important;isolation:auto;filter:none!important;mix-blend-mode:normal!important}
+.cn-top .logo::after,.cn-top .logo::before{content:none!important;display:none!important}
+.cn-top .logo img{position:static;display:block;width:100%;height:auto;max-width:100%;background:transparent!important;filter:none!important;mix-blend-mode:normal!important}

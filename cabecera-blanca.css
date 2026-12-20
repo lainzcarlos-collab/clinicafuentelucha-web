@@ -1,0 +1,3 @@
+/* Fondo de imagen opaco: mantiene la misma base que el logotipo en navegadores que fuerzan el modo oscuro. */
+.cn-top{isolation:isolate;color-scheme:only light}
+.cn-top>.header-white-background{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:fill;z-index:-1;pointer-events:none;user-select:none;filter:none!important;mix-blend-mode:normal!important}
